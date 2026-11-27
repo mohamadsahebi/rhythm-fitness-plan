@@ -76,6 +76,8 @@ const statusText = document.querySelector('#status');
 const storageKey = 'rhythm-measurements-v1';
 const logForm = document.querySelector('#log');
 const dateField = logForm.elements.measuredOn;
+const submitButton = logForm.querySelector('[type=submit]');
+const photosInput = logForm.elements.photo;
 const exportButton = document.querySelector('#export-records');
 const resetButton = document.querySelector('#reset-records');
 const resetDialog = document.querySelector('#reset-confirm');
@@ -95,24 +97,73 @@ function readRecords() {
   const parsed = JSON.parse(localStorage.getItem(storageKey) || '[]');
   return Array.isArray(parsed) ? parsed : [];
 }
+async function preparePhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d', {alpha: false});
+    for (const limit of [960, 720, 540, 360]) {
+      const scale = Math.min(1, limit / Math.max(image.naturalWidth, image.naturalHeight));
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const photo = canvas.toDataURL('image/jpeg', .72);
+      if (photo.length <= 110000) return photo;
+    }
+    throw new Error('Photo is too large to store');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 function showRecords(records) {
   const sorted = [...records].sort((first, second) => measurementDate(second).localeCompare(measurementDate(first)));
   const rows = sorted.map(record => {
-    const row = document.createElement('p');
+    const row = document.createElement('article');
     row.className = 'record';
     const date = new Date(measurementDate(record) + 'T12:00:00').toLocaleDateString('fa-IR');
     const values = [date, `${fa.format(record.weight)} کیلوگرم`];
     if (record.waist) values.push(`دور کمر ${fa.format(record.waist)} سانتی‌متر`);
     if (record.chest) values.push(`دور سینه ${fa.format(record.chest)} سانتی‌متر`);
-    row.textContent = values.join(' · ');
+    const summary = document.createElement('p');
+    summary.textContent = values.join(' · ');
+    row.append(summary);
+    if (record.photo?.startsWith('data:image/jpeg;base64,')) {
+      const image = document.createElement('img');
+      image.className = 'record-photo';
+      image.src = record.photo;
+      image.alt = `عکس پیشرفت در ${date}`;
+      row.append(image);
+    }
     return row;
   });
   document.querySelector('#records').replaceChildren(...rows);
   exportButton.disabled = resetButton.disabled = rows.length === 0;
 }
-logForm.addEventListener('submit', event => {
+logForm.addEventListener('submit', async event => {
   event.preventDefault();
-  const fields = new FormData(event.currentTarget);
+  if (submitButton.disabled) return;
+  const fields = new FormData(logForm);
+  const file = photosInput.files[0];
+  let photo;
+  submitButton.disabled = resetButton.disabled = true;
+  if (file) {
+    statusText.textContent = 'در حال آماده‌کردن عکس…';
+    try {
+      photo = await preparePhoto(file);
+    } catch {
+      statusText.textContent = 'عکس باز نشد. یک فایل JPG، PNG یا WebP انتخاب کن.';
+      submitButton.disabled = false;
+      resetButton.disabled = exportButton.disabled;
+      return;
+    }
+  }
   try {
     const records = readRecords();
     records.unshift({
@@ -120,15 +171,21 @@ logForm.addEventListener('submit', event => {
       measuredOn: fields.get('measuredOn'),
       weight: Number(fields.get('weight')),
       waist: Number(fields.get('waist')),
-      chest: Number(fields.get('chest'))
+      chest: Number(fields.get('chest')),
+      photo
     });
     localStorage.setItem(storageKey, JSON.stringify(records));
     showRecords(records);
-    statusText.textContent = 'اندازه‌ها ثبت شدند.';
-    event.currentTarget.reset();
+    statusText.textContent = photo ? 'اندازه‌ها و عکس ثبت شدند.' : 'اندازه‌ها ثبت شدند.';
+    logForm.reset();
     dateField.value = localDate();
   } catch {
-    statusText.textContent = 'مرورگر نتوانست اندازه‌ها را ذخیره کند.';
+    statusText.textContent = photo
+      ? 'مرورگر نتوانست عکس را ذخیره کند. فضای ذخیره‌سازی را بررسی کن یا ثبت را بدون عکس انجام بده.'
+      : 'مرورگر نتوانست اندازه‌ها را ذخیره کند.';
+  } finally {
+    submitButton.disabled = false;
+    resetButton.disabled = exportButton.disabled;
   }
 });
 exportButton.addEventListener('click', () => window.print());
