@@ -74,30 +74,50 @@ group.addEventListener('change', renderExercises);
 
 const statusText = document.querySelector('#status');
 const storageKey = 'rhythm-measurements-v1';
+const logForm = document.querySelector('#log');
+const dateField = logForm.elements.measuredOn;
+const exportButton = document.querySelector('#export-records');
+const resetButton = document.querySelector('#reset-records');
+const resetDialog = document.querySelector('#reset-confirm');
+
+function localDate(date = new Date()) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function measurementDate(record) {
+  return record.measuredOn || localDate(new Date(record.date));
+}
+
+dateField.value = localDate();
 function readRecords() {
   const parsed = JSON.parse(localStorage.getItem(storageKey) || '[]');
   return Array.isArray(parsed) ? parsed : [];
 }
 function showRecords(records) {
-  const rows = records.slice(0, 12).map(record => {
+  const sorted = [...records].sort((first, second) => measurementDate(second).localeCompare(measurementDate(first)));
+  const rows = sorted.map(record => {
     const row = document.createElement('p');
     row.className = 'record';
-    const date = new Date(record.date).toLocaleDateString('fa-IR');
+    const date = new Date(measurementDate(record) + 'T12:00:00').toLocaleDateString('fa-IR');
     const values = [date, `${fa.format(record.weight)} کیلوگرم`];
-    if (record.waist) values.push(`دور کمر ${fa.format(record.waist)}`);
-    if (record.chest) values.push(`دور سینه ${fa.format(record.chest)}`);
+    if (record.waist) values.push(`دور کمر ${fa.format(record.waist)} سانتی‌متر`);
+    if (record.chest) values.push(`دور سینه ${fa.format(record.chest)} سانتی‌متر`);
     row.textContent = values.join(' · ');
     return row;
   });
   document.querySelector('#records').replaceChildren(...rows);
+  exportButton.disabled = resetButton.disabled = rows.length === 0;
 }
-document.querySelector('#log').addEventListener('submit', event => {
+logForm.addEventListener('submit', event => {
   event.preventDefault();
   const fields = new FormData(event.currentTarget);
   try {
     const records = readRecords();
     records.unshift({
       date: new Date().toISOString(),
+      measuredOn: fields.get('measuredOn'),
       weight: Number(fields.get('weight')),
       waist: Number(fields.get('waist')),
       chest: Number(fields.get('chest'))
@@ -106,10 +126,27 @@ document.querySelector('#log').addEventListener('submit', event => {
     showRecords(records);
     statusText.textContent = 'اندازه‌ها ثبت شدند.';
     event.currentTarget.reset();
+    dateField.value = localDate();
   } catch {
     statusText.textContent = 'مرورگر نتوانست اندازه‌ها را ذخیره کند.';
   }
 });
+exportButton.addEventListener('click', () => window.print());
+resetButton.addEventListener('click', () => {
+  resetDialog.returnValue = '';
+  resetDialog.showModal();
+});
+resetDialog.addEventListener('close', () => {
+  if (resetDialog.returnValue !== 'reset') return;
+  try {
+    localStorage.removeItem(storageKey);
+    showRecords([]);
+    statusText.textContent = 'همهٔ سوابق پیگیری پاک شدند.';
+  } catch {
+    statusText.textContent = 'مرورگر نتوانست سوابق را پاک کند.';
+  }
+});
+
 renderMeals('train');
 renderExercises();
 try {

@@ -71,3 +71,25 @@ nav,footer div{gap:10px}
 .meals{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:no-preference){.cta,.switch button{transition:background-color .16s,transform .16s}.hero-copy{animation:enter .35s ease-out}@keyframes enter{from{opacity:.65;transform:translateY(7px)}}}
+
+.tracking-actions button:disabled{opacity:.55;cursor:default}
+#reset-confirm{
+  width:min(420px,calc(100% - 32px));
+  background:var(--panel);
+  color:var(--txt);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:24px;
+}
+#reset-confirm::backdrop{background:#0009}
+#reset-confirm form{display:block}
+#reset-confirm .switch{margin-bottom:0}
+
+@media print{
+  :root{color-scheme:light}
+  body{background:white;color:black}
+  main{width:100%}
+  .top,footer,main>section:not(#progress),#progress>:not(h2):not(#records){display:none!important}
+  #progress{padding:0;border:0}
+  .record{break-inside:avoid;border-color:#bbb}
+}

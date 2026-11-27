@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-type="software">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="robots" content="noindex">
-<title>ریتم | برنامهٔ تغذیه و بدنسازی</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<title>ریتم | برنامهٔ تغذیه و بدنسازی</title><link rel="stylesheet" href="style.css?v=tracking-2"><script defer src="app.js?v=tracking-2"></script>
 </head>
 <body>
 <header class="top"><a class="brand" href="#home"><span aria-hidden="true">◒</span> ریتم</a><nav aria-label="بخش‌ها"><a href="#fasting">فست ۳۰روزه</a><a href="#food">تغذیه</a><a href="#training">تمرین</a><a href="#progress">پیگیری</a></nav></header>
@@ -38,8 +38,20 @@
 </section>
 <section id="progress">
 <p class="eyebrow">پیگیری</p><h2>روندت را ثبت کن</h2><p class="intro">وزن را صبح در شرایط مشابه ثبت کن و میانگین هفتگی را بسنج. دور کمر را روی ناف و دور سینه را در شرایط ثابت، هفته‌ای یک‌بار اندازه بگیر. اندازه‌های این بخش در همین مرورگر ذخیره می‌شوند.</p>
-<form id="log"><label>وزن (کیلوگرم)<input name="weight" type="number" min="20" max="400" step=".1" required></label><label>دور کمر (سانتی‌متر)<input name="waist" type="number" min="30" max="300" step=".1"></label><label>دور سینه (سانتی‌متر)<input name="chest" type="number" min="30" max="300" step=".1"></label><button type="submit" class="cta">ثبت اندازه</button></form>
-<p id="status" role="status"></p><div id="records"></div>
+<form id="log"><label>تاریخ اندازه‌گیری<input name="measuredOn" type="date" required></label><label>وزن (کیلوگرم)<input name="weight" type="number" min="20" max="400" step=".1" required></label><label>دور کمر (سانتی‌متر)<input name="waist" type="number" min="30" max="300" step=".1"></label><label>دور سینه (سانتی‌متر)<input name="chest" type="number" min="30" max="300" step=".1"></label><button type="submit" class="cta">ثبت اندازه</button></form>
+<div class="switch tracking-actions">
+<button id="export-records" type="button" disabled>چاپ / ذخیرهٔ PDF</button>
+<button id="reset-records" type="button" disabled>پاک‌کردن سوابق</button>
+</div>
+<p id="status" role="status"></p>
+<div id="records"></div>
+<dialog id="reset-confirm" aria-labelledby="reset-title">
+<form method="dialog">
+<h3 id="reset-title">همهٔ سوابق پیگیری پاک شوند؟</h3>
+<p>این کار قابل بازگشت نیست.</p>
+<div class="switch"><button value="cancel" autofocus>انصراف</button><button value="reset">پاک‌کردن همه</button></div>
+</form>
+</dialog>
 <div id="review" class="note"><h3>تنظیم برنامه در روز ۱۴</h3><p>میانگین وزن هفتهٔ دوم را با هفتهٔ اول مقایسه کن. اگر هفته‌ای حدود ۰٫۴ تا ۰٫۹ کیلو کم می‌کنی و تمرینت خوب پیش می‌رود، ادامه بده. اگر وزنت ثابت است و دور کمرت کم شده، همین برنامه را ادامه بده.</p><p>اگر هم وزن و هم دور کمر ثابت‌اند و بیشتر روزها برنامه را رعایت کردی، حدود ۱۵۰ کیلوکالری در روز از نان، برنج یا روغن کم کن و پروتئین را حفظ کن. اگر بیش از حدود یک کیلو در هفته کم می‌کنی، گرسنگی شدید داری یا قدرتت چند جلسه افت کرده، ۱۵۰ تا ۲۰۰ کیلوکالری در روز اضافه کن.</p><p><a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html">راهنمای کاهش تدریجی وزن</a></p></div>
 </section>
 </main>
