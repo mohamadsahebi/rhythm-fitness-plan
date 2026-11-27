@@ -1,0 +1,101 @@
+const fa = new Intl.NumberFormat('fa-IR');
+const meals = [
+  ['۰۷:۰۰', 'پروتئین پیش از تمرین', '۲۵۰ گرم ماست یونانی یا چکیدهٔ کم‌چربِ پرپروتئین با حداقل ۹ گرم پروتئین در هر ۱۰۰ گرم، همراه یک موز. جایگزین: یک پیمانه وی با آب (۲۰ تا ۲۵ گرم پروتئین طبق برچسب) و یک موز.'],
+  ['۰۹:۴۵', 'صبحانه بعد از تمرین', '۳ تخم‌مرغ، ۸۰ گرم نان سنگک، ۲۵۰ میلی‌لیتر شیر کم‌چرب، ۳۰ گرم پنیر و خیار و گوجه.'],
+  ['۱۳:۰۰', 'ناهار', '۱۶۰ گرم سینهٔ مرغ پخته، ۲۵۰ گرم برنج پخته، یک کاسه سالاد با یک قاشق غذاخوری روغن زیتون و یک پرتقال.'],
+  ['۱۶:۳۰', 'شام زودهنگام', '۱۲۰ گرم ماهی پخته، ۲۵۰ گرم سیب‌زمینی، یک کاسه سبزیجات، ۲۰ گرم گردو و یک قاشق چای‌خوری روغن. غذا را تا ۱۷:۰۰ تمام کن.']
+];
+const restMeals = [
+  ['۰۷:۰۰', 'صبحانه', meals[1][2]],
+  ['۱۰:۳۰', 'میان‌وعدهٔ پروتئینی', '۲۵۰ گرم ماست پرپروتئین با یک موز.'],
+  meals[2], meals[3]
+];
+function setPressed(attribute, value) {
+  document.querySelectorAll(`[data-${attribute}]`).forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset[attribute] === value));
+  });
+}
+function renderMeals(type) {
+  setPressed('meal', type);
+  document.querySelector('#window').textContent = 'هر دو نوع روز: غذا از ۰۷:۰۰ تا ۱۷:۰۰؛ فست از ۱۷:۰۰ تا ۰۷:۰۰ فردا.';
+  document.querySelector('#meals').innerHTML = (type === 'train' ? meals : restMeals)
+    .map(([time, title, body]) => `<article class="meal"><time>${time}</time><h3>${title}</h3><p>${body}</p></article>`).join('');
+}
+const moves = {
+  leg: ['پرس پا', 'پا و باسن', '۳ × ۸–۱۲', 'کف پا کامل روی صفحه باشد. تا جایی پایین بیاور که لگن از تکیه‌گاه بلند نشود. زانوها هم‌جهت پنجه‌ها بمانند.', 'leg press'],
+  squat: ['اسکوات جام', 'پا و باسن', '۳ × ۸–۱۲', 'دمبل را نزدیک سینه نگه دار. با کف پای ثابت بنشین و با فشار یکنواخت پاها بلند شو.', 'goblet squat'],
+  hinge: ['ددلیفت رومانیایی دمبل', 'پا و باسن', '۳ × ۸–۱۲', 'زانو کمی خم و دمبل‌ها نزدیک پا باشند. باسن را عقب ببر و تا حس کشش پشت ران پایین برو.', 'dumbbell Romanian deadlift'],
+  curl: ['پشت پا دستگاه نشسته', 'پا و باسن', '۲ × ۱۰–۱۵', 'محور دستگاه را با زانو هم‌راستا کن. پاشنه‌ها را زیر صندلی بکش و آهسته برگردان.', 'seated leg curl'],
+  bridge: ['پل باسن', 'پا و باسن', '۳ × ۱۲–۱۵', 'به پشت دراز بکش، زانوها خم و پاها روی زمین. با فشار پاشنه لگن را بالا بیاور و کمر را گود نکن.', 'floor bridge'],
+  press: ['پرس سینه دستگاه', 'سینه', '۳ × ۸–۱۲', 'صندلی را طوری تنظیم کن که دستگیره هم‌سطح میانهٔ سینه باشد. وزنه را کنترل‌شده جلو ببر و برگردان.', 'chest press machine'],
+  incline: ['پرس بالاسینه دمبل', 'سینه', '۳ × ۸–۱۲', 'شیب نیمکت را ملایم بگیر. دمبل‌ها را با مچ صاف بالا ببر و در دامنهٔ بدون درد پایین بیاور.', 'two-arm incline dumbbell chest press'],
+  push: ['شنا با دست روی نیمکت', 'سینه', '۳ × ۸–۱۵', 'دست‌ها روی نیمکت محکم و بدن در یک خط باشد. سینه را به لبه نزدیک کن و دوباره بالا بیا.', 'incline push-up'],
+  row: ['قایقی دستگاه', 'پشت', '۳ × ۸–۱۲', 'تنه را ثابت نگه دار، آرنج‌ها را عقب بکش و دسته را بدون ضربه به حالت اول برگردان.', 'seated machine row close grip'],
+  pull: ['لت‌پول‌داون', 'پشت', '۳ × ۸–۱۲', 'با تنهٔ تقریباً ثابت، آرنج‌ها را پایین بکش و میله را به بالای سینه نزدیک کن. آهسته به بالا برگردان.', 'lat pulldown'],
+  plank: ['پلانک ساعد', 'مرکز بدن', '۲ × ۲۰–۴۰ ثانیه', 'آرنج زیر شانه باشد. بدن مستقیم، لگن ثابت و تنفس عادی بماند.', 'forearm plank'],
+  side: ['پلانک پهلو', 'مرکز بدن', '۲ × ۱۵–۳۰ ثانیه هر سمت', 'آرنج را زیر شانه بگذار، لگن را از زمین بلند کن و اجازه نده تنه به جلو بچرخد.', 'side plank'],
+  bug: ['ددباگ', 'مرکز بدن', '۲ × ۶–۱۰ هر سمت', 'در حالت خوابیده، دست و پای مخالف را آهسته باز کن و تماس کمر با زمین را حفظ کن.', 'dead bug']
+};
+const sessions = {a:['leg','press','row','hinge','plank'],b:['squat','incline','pull','curl','bug'],c:['leg','push','row','bridge','side']};
+let day = 'a';
+const group = document.querySelector('#group');
+function renderExercises() {
+  setPressed('day', day);
+  const items = sessions[day].map(key => moves[key]).filter(move => group.value === 'all' || move[1] === group.value);
+  document.querySelector('#exercises').innerHTML = items.map(([name, category, sets, instruction, english]) => {
+    const videoSearch = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('NASM ' + english + ' exercise demonstration');
+    return `<details><summary>${name}<span>${category} · ${sets}</span></summary><p>${instruction}</p><a href="${videoSearch}" target="_blank" rel="noopener noreferrer">جست‌وجوی ویدیوی آموزش ${name} ↗</a></details>`;
+  }).join('') || '<p>برای این گروه حرکتی در این جلسه ثبت نشده است.</p>';
+}
+document.querySelectorAll('[data-meal]').forEach(button => button.addEventListener('click', () => renderMeals(button.dataset.meal)));
+document.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
+  day = button.dataset.day;
+  renderExercises();
+}));
+group.addEventListener('change', renderExercises);
+
+const statusText = document.querySelector('#status');
+const storageKey = 'rhythm-measurements-v1';
+function readRecords() {
+  const parsed = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  return Array.isArray(parsed) ? parsed : [];
+}
+function showRecords(records) {
+  const rows = records.slice(0, 12).map(record => {
+    const row = document.createElement('p');
+    row.className = 'record';
+    const date = new Date(record.date).toLocaleDateString('fa-IR');
+    const values = [date, `${fa.format(record.weight)} کیلوگرم`];
+    if (record.waist) values.push(`دور کمر ${fa.format(record.waist)}`);
+    if (record.chest) values.push(`دور سینه ${fa.format(record.chest)}`);
+    row.textContent = values.join(' · ');
+    return row;
+  });
+  document.querySelector('#records').replaceChildren(...rows);
+}
+document.querySelector('#log').addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  try {
+    const records = readRecords();
+    records.unshift({
+      date: new Date().toISOString(),
+      weight: Number(fields.get('weight')),
+      waist: Number(fields.get('waist')),
+      chest: Number(fields.get('chest'))
+    });
+    localStorage.setItem(storageKey, JSON.stringify(records));
+    showRecords(records);
+    statusText.textContent = 'اندازه‌ها ثبت شدند.';
+    event.currentTarget.reset();
+  } catch {
+    statusText.textContent = 'مرورگر نتوانست اندازه‌ها را ذخیره کند.';
+  }
+});
+renderMeals('train');
+renderExercises();
+try {
+  showRecords(readRecords());
+} catch {
+  statusText.textContent = 'اندازه‌های قبلی قابل خواندن نیستند.';
+}

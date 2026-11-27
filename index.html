@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-type="software">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="robots" content="noindex">
+<title>ریتم | برنامهٔ تغذیه و بدنسازی</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#home"><span aria-hidden="true">◒</span> ریتم</a><nav aria-label="بخش‌ها"><a href="#food">تغذیه</a><a href="#training">تمرین</a><a href="#progress">پیگیری</a></nav></header>
+<main id="home">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy"><p class="eyebrow">برنامهٔ تغذیه و بدنسازی</p><h1 id="title">کم‌کردن چربی،<br><em>ساختن عضله.</em></h1><p>فستینگ با غذای معمول خانه و سه جلسهٔ تمرین تمام‌بدن. هر دو هفته، برنامه را با توجه به دور کمر و عملکردت مرور کن.</p><a class="cta" href="#food">دیدن برنامهٔ غذایی <span aria-hidden="true">↓</span></a></div>
+<aside class="clock-card"><p>پنجرهٔ غذا در روز تمرین</p><div class="times"><b>۰۷:۰۰</b><span>تا</span><b>۱۷:۰۰</b></div><div class="track" aria-hidden="true"><i></i></div><div class="ticks"><span>۰۰</span><span>۰۶</span><span>۱۲</span><span>۱۸</span><span>۲۴</span></div><p class="slot">۰۷:۰۰ · وعدهٔ پروتئینی<br>۰۸:۰۰ تا ۰۹:۳۰ · بدنسازی</p></aside>
+</section>
+<section id="food">
+<p class="eyebrow">تغذیه</p><h2>چه ساعتی، چه غذایی؟</h2>
+<div class="metrics"><div><strong>۲۲۰۰–۲۴۰۰</strong><span>کیلوکالری تقریبی در روز برای شروع</span></div><div><strong>۱۵۰–۱۷۰</strong><span>گرم پروتئین روزانه در تمرین و استراحت</span></div><div><strong>۱۴:۱۰</strong><span>۱۴ ساعت فست، ۱۰ ساعت غذا</span></div></div>
+<div class="switch" aria-label="نوع روز"><button type="button" data-meal="train" aria-pressed="true">روز تمرین</button><button type="button" data-meal="rest" aria-pressed="false">روز استراحت</button></div>
+<p id="window" aria-live="polite"></p><div id="meals" class="meals"></div>
+<div class="note"><h3>غذای خانه را چطور جایگزین کنم؟</h3><p>برنج و گوشت را بعد از پخت وزن کن. برای ناهار قورمه‌سبزی یا قیمه، برنج را اندازه بگیر، سهم گوشت کم‌چرب را حفظ کن و روغن خورش را در حساب روز بیاور. عدسی و لوبیا را با مرغ، تخم‌مرغ یا ماست پرپروتئین همراه کن تا پروتئین وعده کافی باشد. سالاد، سبزی خوردن و میوه به فیبر روزانه کمک می‌کنند.</p><p>در فست آب، چای یا قهوهٔ ساده و بدون افزودنی بخور. پروتئین ساعت ۷ فست را تمام می‌کند. اگر ساعت شام خانواده دیرتر است، همان روز فست کوتاه‌تری بگیر. کسری کالری و تداوم برنامه به کاهش چربی کمک می‌کنند. <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2114833">پژوهش فستینگ</a></p><p>اگر دیابت داری، به‌خصوص اگر انسولین یا داروی کاهندهٔ قند می‌گیری، قبل از فست با پزشک هماهنگ کن. در صورت بیماری کلیه، مقدار پروتئین را با پزشک یا متخصص تغذیه تعیین کن. <a href="https://www.niddk.nih.gov/health-information/professionals/diabetes-discoveries-practice/fasting-safely-with-diabetes">راهنمای فست و دیابت</a></p></div>
+</section>
+<section id="training">
+<p class="eyebrow">بدنسازی</p><h2>سه جلسهٔ تمام‌بدن</h2><p class="intro">مثلاً شنبه، دوشنبه و چهارشنبه. بین دو جلسه یک روز فاصله بگذار. با ۵ تا ۱۰ دقیقه گرم‌کردن و یک تا دو ست سبک برای اولین حرکت شروع کن.</p>
+<div class="switch" aria-label="جلسه تمرین"><button type="button" data-day="a" aria-pressed="true">جلسهٔ ۱</button><button type="button" data-day="b" aria-pressed="false">جلسهٔ ۲</button><button type="button" data-day="c" aria-pressed="false">جلسهٔ ۳</button></div>
+<label class="filter">گروه عضلانی <select id="group"><option value="all">همهٔ گروه‌ها</option><option>پا و باسن</option><option>سینه</option><option>پشت</option><option>مرکز بدن</option></select></label>
+<div id="exercises"></div>
+<div class="note"><h3>وزنه را چطور بالا ببرم؟</h3><p>هفتهٔ اول هر حرکت را با ۲ ست کاری و وزنه‌ای انجام بده که آخر ست حدود ۲ تا ۳ تکرار دیگر در توانت باشد. از هفتهٔ دوم، در صورت ریکاوری خوب، به ست‌های جدول برس. وقتی در همهٔ ست‌ها به سقف تکرار رسیدی و فرم خوب ماند، جلسهٔ بعد کوچک‌ترین پلهٔ وزنه را اضافه کن. برای حرکات اصلی ۲ تا ۳ دقیقه و برای مرکز بدن ۶۰ تا ۹۰ ثانیه استراحت کن. اگر حرکت درد تیز یا غیرعادی ایجاد کرد، آن را متوقف کن.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/">راهنمای تمرین مقاومتی ACSM</a></div>
+</section>
+<section id="progress">
+<p class="eyebrow">پیگیری</p><h2>روندت را ثبت کن</h2><p class="intro">وزن را صبح در شرایط مشابه ثبت کن و میانگین هفتگی را بسنج. دور کمر را روی ناف و دور سینه را در شرایط ثابت، هفته‌ای یک‌بار اندازه بگیر. اندازه‌های این بخش در همین مرورگر ذخیره می‌شوند.</p>
+<form id="log"><label>وزن (کیلوگرم)<input name="weight" type="number" min="20" max="400" step=".1" required></label><label>دور کمر (سانتی‌متر)<input name="waist" type="number" min="30" max="300" step=".1"></label><label>دور سینه (سانتی‌متر)<input name="chest" type="number" min="30" max="300" step=".1"></label><button type="submit" class="cta">ثبت اندازه</button></form>
+<p id="status" role="status"></p><div id="records"></div>
+<div class="note"><h3>بعد از دو هفته</h3><p>اگر میانگین وزن و دور کمر هر دو ثابت‌اند و بیشتر روزها برنامه را رعایت کردی، روزانه ۱۰۰ تا ۲۰۰ کیلوکالری از سهم روغن یا نشاسته کم کن. اگر وزن سریع پایین می‌آید یا قدرت تمرین افت کرده، ۱۰۰ تا ۲۰۰ کیلوکالری اضافه کن. در شروع، حدود ۰٫۳ تا ۰٫۷ کیلوگرم کاهش در هفته را هدف تقریبی بگیر. کاهش چربی در کل بدن رخ می‌دهد و تمرین سینه و شکم عضلات همان نواحی را تقویت می‌کند.</p></div>
+</section>
+</main>
+<footer><span class="brand">ریتم</span><div><a href="https://link.springer.com/article/10.1186/s12970-017-0177-8">مرجع پروتئین</a><a href="https://www.nasm.org/resource-center/exercise-library">کتابخانهٔ حرکات</a></div></footer>
+</body></html>
