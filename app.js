@@ -36,15 +36,33 @@ const moves = {
   side: ['پلانک پهلو', 'مرکز بدن', '۲ × ۱۵–۳۰ ثانیه هر سمت', 'آرنج را زیر شانه بگذار، لگن را از زمین بلند کن و اجازه نده تنه به جلو بچرخد.', 'side plank'],
   bug: ['ددباگ', 'مرکز بدن', '۲ × ۶–۱۰ هر سمت', 'در حالت خوابیده، دست و پای مخالف را آهسته باز کن و تماس کمر با زمین را حفظ کن.', 'dead bug']
 };
+const nasm = 'https://www.nasm.org/resource-center';
+const ace = 'https://www.acefitness.org/resources/everyone/exercise-library';
+const guides = {
+  leg: nasm + '/exercise-library/leg-press',
+  squat: nasm + '/blog/training/how-to-perform-goblet-squats',
+  hinge: nasm + '/exercise-library/dumbbell-romanian-deadlift',
+  curl: 'https://www.nasm.org/workout-exercise-guidance/how-to-seated-leg-curl',
+  bridge: nasm + '/exercise-library/floor-bridge',
+  press: nasm + '/exercise-library/chest-press-machine',
+  incline: nasm + '/exercise-library/two-arm-incline-dumbbell-chest-press',
+  push: nasm + '/exercise-library/incline-push-up',
+  row: ace + '/168/seated-row/',
+  pull: ace + '/158/seated-lat-pulldown/',
+  plank: nasm + '/exercise-library/plank',
+  side: nasm + '/exercise-library/side-plank',
+  bug: 'https://www.nasm.org/workout-exercise-guidance/default?slug=dead-bug'
+};
 const sessions = {a:['leg','press','row','hinge','plank'],b:['squat','incline','pull','curl','bug'],c:['leg','push','row','bridge','side']};
 let day = 'a';
 const group = document.querySelector('#group');
 function renderExercises() {
   setPressed('day', day);
-  const items = sessions[day].map(key => moves[key]).filter(move => group.value === 'all' || move[1] === group.value);
-  document.querySelector('#exercises').innerHTML = items.map(([name, category, sets, instruction, english]) => {
+  const items = sessions[day].filter(key => group.value === 'all' || moves[key][1] === group.value);
+  document.querySelector('#exercises').innerHTML = items.map(key => {
+    const [name, category, sets, instruction, english] = moves[key];
     const videoSearch = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('NASM ' + english + ' exercise demonstration');
-    return `<details><summary>${name}<span>${category} · ${sets}</span></summary><p>${instruction}</p><a href="${videoSearch}" target="_blank" rel="noopener noreferrer">جست‌وجوی ویدیوی آموزش ${name} ↗</a></details>`;
+    return `<details><summary>${name}<span>${category} · ${sets}</span></summary><p>${instruction}</p><a href="${guides[key]}" target="_blank" rel="noopener noreferrer">آموزش حرکت</a> · <a href="${videoSearch}" target="_blank" rel="noopener noreferrer">جست‌وجوی ویدیوی آموزش ${name} ↗</a></details>`;
   }).join('') || '<p>برای این گروه حرکتی در این جلسه ثبت نشده است.</p>';
 }
 document.querySelectorAll('[data-meal]').forEach(button => button.addEventListener('click', () => renderMeals(button.dataset.meal)));
